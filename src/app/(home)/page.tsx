@@ -1,17 +1,27 @@
 import type { Metadata } from "next";
 import { pageMetadata, siteDescription, siteUrl } from "@/lib/seo";
 import Link from "next/link";
-import { ArrowRight, Plus, Terminal } from "lucide-react";
-import styles from "./home.module.css";
-import { GlowPulse, StickyHero } from "./motion-elements";
+import { ArrowRight, Check, GitBranch, KeyRound, Lock, Plus, Server, X } from "lucide-react";
+import {
+  SiDjango,
+  SiDocker,
+  SiGo,
+  SiLaravel,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiPhp,
+  SiPostgresql,
+  SiPython,
+  SiRedis,
+  SiRubyonrails,
+  SiRust,
+} from "react-icons/si";
+import home from "./home.module.css";
+import s from "./sections.module.css";
+import { Hero } from "./hero";
+import { SiteHeader } from "./site-header";
 import { Brand, GitHubIcon } from "./brand";
-import { DeployVisual } from "./deploy-visual";
 import { MatchouseLogo } from "./matchouse-logo";
-import { RunwayScene } from "./runway-scene";
-import { SecurityDiagram } from "./security-diagram";
-import { StackOrbit } from "./stack-orbit";
-import { MobileMenu } from "./mobile-menu";
-import { ThemeToggle } from "./theme-toggle";
 
 export const metadata: Metadata = pageMetadata({
   description:
@@ -46,13 +56,20 @@ const faqs = [
   },
 ];
 
-function Kicker({ index, children }: { index: string; children: React.ReactNode }) {
-  return (
-    <p className={styles.kicker}>
-      <span>{index}</span> {children}
-    </p>
-  );
-}
+const stack = [
+  { icon: SiNodedotjs, name: "Node.js" },
+  { icon: SiNextdotjs, name: "Next.js" },
+  { icon: SiPython, name: "Python" },
+  { icon: SiDjango, name: "Django" },
+  { icon: SiGo, name: "Go" },
+  { icon: SiRust, name: "Rust" },
+  { icon: SiRubyonrails, name: "Rails" },
+  { icon: SiPhp, name: "PHP" },
+  { icon: SiLaravel, name: "Laravel" },
+  { icon: SiDocker, name: "Docker" },
+  { icon: SiPostgresql, name: "Postgres" },
+  { icon: SiRedis, name: "Redis" },
+];
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -85,303 +102,354 @@ const jsonLd = {
   ],
 };
 
+function Kicker({ index, children }: { index: string; children: React.ReactNode }) {
+  return (
+    <div className={s.kicker}>
+      <span>{index}</span>
+      {children}
+    </div>
+  );
+}
+
+function Heading({
+  index,
+  kicker,
+  title,
+  muted,
+  children,
+  center = false,
+}: {
+  index: string;
+  kicker: string;
+  title: string;
+  muted: string;
+  children?: React.ReactNode;
+  center?: boolean;
+}) {
+  return (
+    <div className={s.heading} data-center={center || undefined}>
+      <Kicker index={index}>{kicker}</Kicker>
+      <h2>
+        {title} <span>{muted}</span>
+      </h2>
+      {children && <p>{children}</p>}
+    </div>
+  );
+}
+
 export default function HomePage() {
   return (
-    <div className={styles.page}>
+    <div className={`${home.page} ${s.root}`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <a className={styles.skipLink} href="#main-content">
+      <a className={home.skipLink} href="#main-content">
         Skip to content
       </a>
 
       <main id="main-content">
-        <header className={styles.header}>
-          <nav className={styles.nav} aria-label="Main navigation">
-            <Brand />
-            <div className={styles.navLinks}>
-              <a href="#product">Product</a>
-              <Link href="/roadmap">Roadmap</Link>
-              <Link href="/sponsor">Sponsor</Link>
-              <a href={GITHUB_URL} target="_blank" rel="noreferrer">
-                <GitHubIcon /> GitHub
-              </a>
-            </div>
-            <div className={styles.navActions}>
-              <span className={styles.desktopOnly}>
-                <ThemeToggle />
-              </span>
-              <Link className={styles.navCta} href={EARLY_ACCESS_URL}>
-                Get started <ArrowRight />
-              </Link>
-              <MobileMenu githubUrl={GITHUB_URL} earlyAccessUrl={EARLY_ACCESS_URL} />
-            </div>
-          </nav>
-        </header>
+        <SiteHeader githubUrl={GITHUB_URL} earlyAccessUrl={EARLY_ACCESS_URL} />
 
-        <StickyHero className={styles.hero}>
-          <GlowPulse className={styles.heroGlow} />
-          <div className={styles.heroGrid} aria-hidden="true" />
+        <Hero githubUrl={GITHUB_URL} earlyAccessUrl={EARLY_ACCESS_URL} />
 
-          <div className={styles.heroContent}>
-            <div className={styles.heroCopy}>
-              <a className={styles.eyebrow} href={GITHUB_URL} target="_blank" rel="noreferrer">
-                <span className={styles.eyebrowDot}>
-                  <i />
-                </span>
-                Open source · Self-hosted
-                <ArrowRight />
-              </a>
-              <h1>
-                Push code.
-                <br />
-                <span>Watch it take off.</span>
-              </h1>
-              <p className={styles.heroLede}>
-                Runvey turns every Git push into a production release on infrastructure you control.
-                No platform lock-in. No black boxes.
-              </p>
-              <p className={styles.srOnly}>
-                Runvey receives your Git push, builds a deployable container image, and takes the
-                application live in seconds.
-              </p>
-              <div className={styles.actions}>
-                <Link className={`${styles.button} ${styles.primaryButton}`} href={EARLY_ACCESS_URL}>
-                  Get early access <ArrowRight />
-                </Link>
-                <a
-                  className={`${styles.button} ${styles.secondaryButton}`}
-                  href={GITHUB_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <GitHubIcon /> GitHub
-                </a>
-              </div>
-              <div
-                className={styles.commandStrip}
-                role="img"
-                aria-label="A Git push is ready for deployment"
-              >
-                <Terminal />
-                <code>git push origin main</code>
-                <span className={styles.commandResult}>
-                  <i /> READY TO DEPLOY
-                </span>
-              </div>
-            </div>
-
-            <div className={styles.runwayScene} aria-hidden="true">
-              <RunwayScene />
-            </div>
-          </div>
-        </StickyHero>
-
-        <section className={styles.signalStrip} aria-label="Runvey platform principles">
-          <div className={styles.signalInner}>
-            <span>GIT-NATIVE</span>
-            <i />
-            <span>OPEN SOURCE</span>
-            <i />
-            <span>SELF-HOSTED</span>
-            <i />
-            <span>NO LOCK-IN</span>
-            <i />
-            <span>YOUR INFRASTRUCTURE</span>
+        {/* ── Stack strip ─────────────────────────────────────────────── */}
+        <section className={s.stack} aria-label="Stacks Runvey is designed for">
+          <div className={s.inner}>
+            <p className={s.stackLabel}>Designed for anything that builds into a container</p>
+            <ul className={s.stackList}>
+              {stack.map(({ icon: Icon, name }) => (
+                <li key={name}>
+                  <Icon aria-hidden="true" />
+                  {name}
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
-        <section className={`${styles.section} ${styles.product}`} id="product">
-          <div className={styles.inner}>
-            <div className={styles.sectionHeading}>
-              <Kicker index="01">THE PLATFORM</Kicker>
-              <h2>
-                Focus on the product.
-                <br />
-                <em>Not the pipeline.</em>
-              </h2>
-              <p>
-                Runvey handles the repetitive infrastructure work, so your team can stay focused on
-                the product.
-              </p>
-            </div>
-            <div className={styles.bento}>
-              <article className={`${styles.featureCard} ${styles.featureDeploy}`}>
-                <h3>Deploy from Git</h3>
-                <p>Connect a repository and turn every push into a traceable release.</p>
-                <DeployVisual />
-              </article>
-              <article className={`${styles.featureCard} ${styles.featureBuild}`}>
-                <h3>Bring your stack</h3>
-                <p>Ship the services your application needs without reshaping how they work.</p>
-                <StackOrbit />
-              </article>
-              <article className={styles.featureCard}>
-                <h3>See what is happening</h3>
-                <p>Follow builds, releases, and runtime events from one clear control plane.</p>
-                <div className={styles.metricsVisual} aria-hidden="true">
-                  {[38, 54, 46, 72, 59, 84, 68, 92, 76].map((height) => (
-                    <span key={height} style={{ height: `${height}%` }} />
+        {/* ── 01 Platform ─────────────────────────────────────────────── */}
+        <section className={s.section} id="product">
+          <div className={s.inner}>
+            <Heading index="01" kicker="Platform" title="Focus on the product." muted="Not the pipeline.">
+              Runvey handles the repetitive infrastructure work, so your team can stay focused on the product.
+            </Heading>
+
+            <div className={s.bento}>
+              <article className={`${s.card} ${s.cardWide}`}>
+                <div className={s.cardText}>
+                  <h3>Deploy from Git</h3>
+                  <p>Connect a repository and turn every push into a traceable release.</p>
+                </div>
+                <div className={s.mock} aria-hidden="true">
+                  <div className={s.mockHead}>
+                    <span>acme/api</span>
+                    <span>releases</span>
+                  </div>
+                  {[
+                    ["7f3c2a1", "fix: retry webhook on 502", "maya", "2m", "live"],
+                    ["c41e9d0", "feat: export invoices as CSV", "sam", "1h", "previous"],
+                    ["3e91b0d", "chore: bump node to 22", "maya", "3h", "previous"],
+                    ["a09f7e4", "fix: cache headers on /assets", "lee", "1d", "previous"],
+                  ].map(([sha, msg, who, when, state]) => (
+                    <div className={s.release} key={sha} data-state={state}>
+                      <i />
+                      <code>{sha}</code>
+                      <span className={s.releaseMsg}>{msg}</span>
+                      <span className={s.releaseMeta}>
+                        {who} · {when}
+                      </span>
+                      <em>{state === "live" ? "Live" : "Rollback"}</em>
+                    </div>
                   ))}
                 </div>
               </article>
-              <article className={styles.featureCard}>
-                <h3>Your cloud stays yours</h3>
-                <p>
-                  Keep applications and data on infrastructure you control, with Runvey as the
-                  flight deck.
-                </p>
-                <div className={styles.serverVisual} aria-hidden="true">
-                  <span>
-                    <i /> <strong>Hetzner</strong> fsn1 <em>2 services</em>
-                  </span>
-                  <span>
-                    <i /> <strong>AWS</strong> eu-west-1 <em>3 services</em>
-                  </span>
-                  <span>
-                    <i /> <strong>Your server</strong> 10.0.4.12 <em>1 service</em>
-                  </span>
+
+              <article className={s.card}>
+                <div className={s.cardText}>
+                  <h3>Bring your stack</h3>
+                  <p>Ship the services your application needs without reshaping how they work.</p>
+                </div>
+                <div className={s.mock} aria-hidden="true">
+                  <div className={s.mockHead}>
+                    <span>detected</span>
+                  </div>
+                  <dl className={s.kv}>
+                    <div>
+                      <dt>runtime</dt>
+                      <dd>node 22</dd>
+                    </div>
+                    <div>
+                      <dt>build</dt>
+                      <dd>Dockerfile</dd>
+                    </div>
+                    <div>
+                      <dt>port</dt>
+                      <dd>3000</dd>
+                    </div>
+                    <div>
+                      <dt>services</dt>
+                      <dd>postgres, redis</dd>
+                    </div>
+                  </dl>
+                </div>
+              </article>
+
+              <article className={s.card}>
+                <div className={s.cardText}>
+                  <h3>See what is happening</h3>
+                  <p>Follow builds, releases, and runtime events from one clear control plane.</p>
+                </div>
+                <div className={`${s.mock} ${s.logs}`} aria-hidden="true">
+                  <p>
+                    <span>09:41:02</span> build&nbsp;&nbsp;image ready in 38.2s
+                  </p>
+                  <p>
+                    <span>09:41:09</span> deploy rollout 2/2 prod-eu-1
+                  </p>
+                  <p>
+                    <span>09:41:10</span> health GET /healthz 200
+                  </p>
+                  <p>
+                    <span>09:41:10</span> <b>live</b>&nbsp;&nbsp;&nbsp;7f3c2a1 serving traffic
+                  </p>
+                  <p>
+                    <span>09:44:51</span> app&nbsp;&nbsp;&nbsp;&nbsp;POST /webhooks 200 18ms
+                  </p>
+                </div>
+              </article>
+
+              <article className={`${s.card} ${s.cardWide}`}>
+                <div className={s.cardText}>
+                  <h3>Your cloud stays yours</h3>
+                  <p>Keep applications and data on infrastructure you control, with Runvey as the flight deck.</p>
+                </div>
+                <div className={s.mock} aria-hidden="true">
+                  <div className={s.mockHead}>
+                    <span>servers</span>
+                    <span>3 connected</span>
+                  </div>
+                  {[
+                    ["Hetzner", "fsn1", "2 services"],
+                    ["AWS", "eu-west-1", "3 services"],
+                    ["Your server", "10.0.4.12", "1 service"],
+                  ].map(([name, where, count]) => (
+                    <div className={s.server} key={name}>
+                      <i />
+                      <strong>{name}</strong>
+                      <code>{where}</code>
+                      <span>{count}</span>
+                    </div>
+                  ))}
                 </div>
               </article>
             </div>
           </div>
         </section>
 
-        <section className={`${styles.section} ${styles.journey}`} id="workflow">
-          <div className={styles.inner}>
-            <div className={`${styles.sectionHeading} ${styles.headingSplit}`}>
-              <div>
-                <Kicker index="02">HOW IT WORKS</Kicker>
-                <h2>
-                  Set up once.
-                  <br />
-                  <em>Then just push.</em>
-                </h2>
-              </div>
-              <p>
-                Connect a repository, choose where it runs, and every push after that becomes a
-                release.
-              </p>
+        {/* ── 02 How it works ─────────────────────────────────────────── */}
+        <section className={s.section} id="workflow">
+          <div className={s.inner}>
+            <Heading index="02" kicker="How it works" title="Set up once." muted="Then just push.">
+              Connect a repository, choose where it runs, and every push after that becomes a release.
+            </Heading>
+
+            <ol className={s.steps}>
+              <li className={s.step}>
+                <span className={s.stepNo}>01</span>
+                <h3>Connect your repository</h3>
+                <p>Point Runvey at the code you already have. Your Git workflow stays the same.</p>
+                <div className={s.snippet} aria-hidden="true">
+                  <GitBranch />
+                  <code>github.com/acme/api</code>
+                  <em>main</em>
+                </div>
+              </li>
+              <li className={s.step}>
+                <span className={s.stepNo}>02</span>
+                <h3>Choose where it runs</h3>
+                <p>Add environment variables and domains, and pick the server or cloud that runs the service.</p>
+                <div className={s.snippet} aria-hidden="true">
+                  <Server />
+                  <code>prod-eu-1</code>
+                  <em>api.acme.dev</em>
+                </div>
+              </li>
+              <li className={s.step}>
+                <span className={s.stepNo}>03</span>
+                <h3>Push to deploy</h3>
+                <p>Runvey builds and releases each push, and shows every step as it happens.</p>
+                <div className={s.snippet} aria-hidden="true">
+                  <span className={s.prompt}>$</span>
+                  <code>git push origin main</code>
+                  <em className={s.live}>live</em>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        {/* ── 03 Security ─────────────────────────────────────────────── */}
+        <section className={s.section} id="security">
+          <div className={`${s.inner} ${s.split}`}>
+            <div>
+              <Heading
+                index="03"
+                kicker="Security by design"
+                title="Your servers stay closed."
+                muted="Even to the control plane."
+              >
+                The Runvey agent on each server connects out to the control plane. Nothing connects in: no SSH keys
+                and no open ports, so a compromised control plane has no direct path to your machines.
+              </Heading>
+              <ul className={s.points}>
+                <li>
+                  <strong>Outbound-only agent</strong>
+                  Servers open no inbound ports. The agent calls the control plane, never the other way round.
+                </li>
+                <li>
+                  <strong>Passkey-protected deploys</strong>
+                  Running a new container requires a passkey, so a stolen session or a breached control plane
+                  can&apos;t start one.
+                </li>
+                <li>
+                  <strong>Automation that keeps working</strong>
+                  Pushes to a connected branch deploy without extra prompts, so CI keeps flowing. Your Git provider
+                  stays the source of truth.
+                </li>
+              </ul>
             </div>
-            <div className={styles.journeyTrack}>
-              <div className={styles.journeyRail} aria-hidden="true">
+
+            <div className={s.diagram} aria-hidden="true">
+              <div className={s.node}>
+                <Lock />
                 <span>
-                  <small>01</small>
-                  <i />
-                </span>
-                <span>
-                  <small>02</small>
-                  <i />
-                </span>
-                <span className={styles.journeyRailLive}>
-                  <small>03 · LIVE</small>
-                  <i />
+                  <b>Control plane</b>
+                  <small>runvey</small>
                 </span>
               </div>
-              <ol className={styles.journeySteps}>
-                <li>
-                  <small>CONNECT</small>
-                  <h3>Connect your repository</h3>
-                  <p>Point Runvey at the code you already have. Your Git workflow stays the same.</p>
-                </li>
-                <li>
-                  <small>CONFIGURE</small>
-                  <h3>Choose where it runs</h3>
-                  <p>
-                    Add environment variables and domains, and pick the server or cloud that runs
-                    the service.
-                  </p>
-                </li>
-                <li>
-                  <small>DEPLOY</small>
-                  <h3>Push to deploy</h3>
-                  <p>Runvey builds and releases each push, and shows every step as it happens.</p>
-                </li>
-              </ol>
+
+              <div className={s.wires}>
+                <div className={s.wire} data-ok>
+                  <span>outbound · wss</span>
+                  <i />
+                  <Check />
+                </div>
+                <div className={s.wire}>
+                  <span>inbound · ssh</span>
+                  <i />
+                  <X />
+                </div>
+              </div>
+
+              <div className={s.node}>
+                <Server />
+                <span>
+                  <b>prod-eu-1</b>
+                  <small>runvey-agent · no open ports</small>
+                </span>
+              </div>
+
+              <div className={s.diagramRows}>
+                <div>
+                  <GitBranch />
+                  <span>Git update to an existing service</span>
+                  <em data-ok>auto-deploys</em>
+                </div>
+                <div>
+                  <KeyRound />
+                  <span>New container on a server</span>
+                  <em>needs passkey</em>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
-        <section className={`${styles.section} ${styles.ownership}`}>
-          <div className={`${styles.inner} ${styles.ownershipGrid}`}>
-            <div className={styles.ownershipCopy}>
-              <Kicker index="03">SECURITY BY DESIGN</Kicker>
-              <h2>
-                Your servers stay closed.
-                <br />
-                <em>Even to the control plane.</em>
-              </h2>
-              <p className={styles.ownershipLede}>
-                The Runvey agent on each server connects out to the control plane. Nothing connects
-                in: no SSH keys and no open ports, so a compromised control plane has no direct path
-                to your machines.
-              </p>
-              <div className={styles.principles}>
-                <div>
-                  <span>01</span>
-                  <p>
-                    <strong>Outbound-only agent</strong>Servers open no inbound ports. The agent
-                    calls the control plane, never the other way round.
-                  </p>
-                </div>
-                <div>
-                  <span>02</span>
-                  <p>
-                    <strong>Passkey-protected deploys</strong>Running a new container requires a
-                    passkey, so a stolen session or a breached control plane can&apos;t start one.
-                  </p>
-                </div>
-                <div>
-                  <span>03</span>
-                  <p>
-                    <strong>Automation that keeps working</strong>Pushes to a connected branch
-                    deploy without extra prompts, so CI keeps flowing. Your Git provider stays the
-                    source of truth.
-                  </p>
-                </div>
-              </div>
+        {/* ── 04 Open source ──────────────────────────────────────────── */}
+        <section className={s.section}>
+          <div className={`${s.inner} ${s.split}`}>
+            <div>
+              <Heading
+                index="04"
+                kicker="Built in the open"
+                title="Infrastructure should"
+                muted="not require blind trust."
+              >
+                Read the code. Run it yourself. Shape what comes next. Runvey is an open platform built with its
+                users, not behind closed doors.
+              </Heading>
+              <a className={`${s.btn} ${s.btnPrimary}`} href={GITHUB_URL} target="_blank" rel="noreferrer">
+                <GitHubIcon /> Explore on GitHub
+              </a>
             </div>
-            <div className={styles.securityVisual}>
-              <SecurityDiagram />
-            </div>
-          </div>
-        </section>
 
-        <section className={`${styles.section} ${styles.openSource}`}>
-          <div className={`${styles.inner} ${styles.openSourcePanel}`}>
-            <Kicker index="04">BUILT IN THE OPEN</Kicker>
-            <h2>
-              Infrastructure should not
-              <br />
-              <em>require blind trust.</em>
-            </h2>
-            <p>
-              Read the code. Run it yourself. Shape what comes next. Runvey is an open platform
-              built with its users, not behind closed doors.
-            </p>
-            <a
-              className={`${styles.button} ${styles.primaryButton}`}
-              href={GITHUB_URL}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <GitHubIcon /> Explore on GitHub
+            <a className={s.repo} href={GITHUB_URL} target="_blank" rel="noreferrer">
+              <div className={s.repoHead}>
+                <GitHubIcon />
+                <span>
+                  matchouse / <b>runvey</b>
+                </span>
+                <em>Public</em>
+              </div>
+              <p>The open-source platform for shipping apps from Git.</p>
+              <div className={s.repoMeta}>
+                <span>AGPL-3.0</span>
+                <span>In development</span>
+              </div>
+              <div className={s.repoClone}>
+                <span>$</span>
+                <code>git clone https://github.com/matchouse/runvey</code>
+              </div>
             </a>
           </div>
         </section>
 
-        <section className={`${styles.section} ${styles.faq}`} id="faq">
-          <div className={`${styles.inner} ${styles.faqGrid}`}>
-            <div className={styles.faqIntro}>
-              <Kicker index="05">FAQ</Kicker>
-              <h2>
-                Good questions.
-                <br />
-                <em>Straight answers.</em>
-              </h2>
-            </div>
-            <div className={styles.faqList}>
+        {/* ── 05 FAQ ──────────────────────────────────────────────────── */}
+        <section className={s.section} id="faq">
+          <div className={`${s.inner} ${s.faq}`}>
+            <Heading index="05" kicker="FAQ" title="Good questions." muted="Straight answers." />
+            <div className={s.faqList}>
               {faqs.map((item) => (
                 <details key={item.q}>
                   <summary>
@@ -395,55 +463,38 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className={styles.finalCta} id="get-started">
-          <div className={styles.finalGrid} aria-hidden="true" />
-          <div className={styles.finalRunway} aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </div>
-          <div className={`${styles.inner} ${styles.finalInner}`}>
-            <span className={styles.finalStatus}>
-              <i /> RUNWAY CLEAR
-            </span>
+        {/* ── Final CTA ───────────────────────────────────────────────── */}
+        <section className={s.final} id="get-started">
+          <div className={s.finalPanel}>
             <h2>
-              Ready when
-              <br />
-              <em>your code is.</em>
+              Ready when <span>your code is.</span>
             </h2>
-            <p>
-              Bring the repository. Keep the infrastructure. Let Runvey handle the path between
-              them.
-            </p>
-            <div className={styles.actions}>
-              <a
-                className={`${styles.button} ${styles.primaryButton}`}
-                href={GITHUB_URL}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Get started on GitHub <ArrowRight />
+            <p>Bring the repository. Keep the infrastructure. Let Runvey handle the path between them.</p>
+            <div className={s.finalActions}>
+              <Link className={`${s.btn} ${s.btnWhite}`} href={EARLY_ACCESS_URL}>
+                Get early access <ArrowRight />
+              </Link>
+              <a className={`${s.btn} ${s.btnGhost}`} href={GITHUB_URL} target="_blank" rel="noreferrer">
+                <GitHubIcon /> Star on GitHub
               </a>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className={styles.footer}>
-        <div className={`${styles.inner} ${styles.footerInner}`}>
-          <div className={styles.footerBrand}>
+      <footer className={s.footer}>
+        <div className={`${s.inner} ${s.footerTop}`}>
+          <div className={s.footerBrand}>
             <Brand />
-            <p>
-              The open-source path
-              <br />
-              from code to cloud.
-            </p>
+            <p>The open-source path from code to cloud.</p>
           </div>
-          <div className={styles.footerLinks}>
+          <nav className={s.footerCols} aria-label="Footer">
             <div>
-              <strong>Platform</strong>
-              <a href="#product">Product</a>
-              <a href="#workflow">Workflow</a>
+              <strong>Product</strong>
+              <a href="#product">Platform</a>
+              <a href="#workflow">How it works</a>
+              <a href="#security">Security</a>
+              <Link href="/docs">Docs</Link>
             </div>
             <div>
               <strong>Project</strong>
@@ -452,23 +503,22 @@ export default function HomePage() {
               </a>
               <Link href="/roadmap">Roadmap</Link>
               <Link href="/sponsor">Sponsor</Link>
+              <Link href={EARLY_ACCESS_URL}>Early access</Link>
+            </div>
+            <div>
+              <strong>Legal</strong>
               <Link href="/terms">Terms</Link>
               <Link href="/privacy">Privacy</Link>
             </div>
-          </div>
+          </nav>
         </div>
-        <div className={`${styles.inner} ${styles.footerBottom}`}>
-          <span>© Runvey. Open source.</span>
-          <a
-            className={styles.footerMaker}
-            href="https://matchouse.com"
-            target="_blank"
-            rel="noreferrer"
-          >
-            A project by <MatchouseLogo className={styles.matchouseLogo} />
+        <div className={`${s.inner} ${s.footerBottom}`}>
+          <span>© Runvey · AGPL-3.0</span>
+          <a className={s.footerMaker} href="https://matchouse.com" target="_blank" rel="noreferrer">
+            A project by <MatchouseLogo className={s.matchouseLogo} />
           </a>
-          <span className={styles.footerStatus}>
-            <i /> OPEN SOURCE · EARLY ACCESS 2027
+          <span className={s.footerStatus}>
+            <i /> In development · Early access 2027
           </span>
         </div>
       </footer>

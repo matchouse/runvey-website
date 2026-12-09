@@ -1,0 +1,264 @@
+/* Homepage hero. The dark panel stays the same in light and dark themes. */
+
+.hero {
+    --blue: #3b5bff;
+    --blue-ink: #0d1a73;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    position: relative;
+}
+
+.panel {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: calc(64px + 88px) 24px 72px;
+    border-radius: 0 0 40px 40px;
+    color: #fff;
+    background: #0b0c0e;
+    box-shadow: inset 0 -1px rgba(255, 255, 255, 0.08);
+}
+
+/* ── Copy ─────────────────────────────────────────────────────────────── */
+
+.copy {
+    display: flex;
+    max-width: 1100px;
+    margin: 0 auto;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.eyebrow {
+    display: inline-flex;
+    height: 34px;
+    padding: 0 12px 0 4px;
+    align-items: center;
+    gap: 9px;
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.9) !important;
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: background 200ms ease;
+}
+
+.eyebrow:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.eyebrow svg {
+    width: 14px;
+    height: 14px;
+}
+
+.eyebrowBadge {
+    padding: 4px 9px;
+    border-radius: 999px;
+    color: #0b0c0e;
+    background: #fff;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.copy h1 {
+    max-width: 900px;
+    margin: 26px 0 0;
+    color: #fff;
+    font-size: clamp(2.4rem, 5vw, 3.75rem);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 1.04;
+    text-wrap: balance;
+}
+
+.copy h1 span {
+    display: block;
+    color: rgba(255, 255, 255, 0.48);
+}
+
+.lede {
+    max-width: 640px;
+    margin: 24px 0 0;
+    color: rgba(255, 255, 255, 0.68);
+    font-size: clamp(1rem, 1.4vw, 1.15rem);
+    line-height: 1.6;
+    text-wrap: pretty;
+}
+
+.actions {
+    display: flex;
+    margin-top: 34px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.pill {
+    display: inline-flex;
+    height: 46px;
+    padding: 0 20px;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    font-size: 0.93rem;
+    font-weight: 550;
+    letter-spacing: -0.01em;
+    transition: background 150ms ease;
+}
+
+.pill svg {
+    width: 16px;
+    height: 16px;
+}
+
+.pillWhite {
+    color: #0b0d14 !important;
+    background: #fff;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+}
+
+.pillWhite:hover {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.pillGlass {
+    color: #fff !important;
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+.pillGlass:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* ── Tabs ─────────────────────────────────────────────────────────────── */
+
+.tabsScroll {
+    max-width: calc(100% + 48px);
+    margin: 64px -24px -8px;
+    padding: 8px 24px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.tabsScroll::-webkit-scrollbar {
+    display: none;
+}
+
+.tabs {
+    display: flex;
+    width: max-content;
+    margin: 0 auto;
+    gap: 4px;
+}
+
+.tab {
+    position: relative;
+    display: inline-flex;
+    height: 40px;
+    padding: 0 16px;
+    align-items: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.58);
+    background: transparent;
+    font: inherit;
+    font-size: 0.93rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.tab:hover,
+.tab[aria-selected="true"] {
+    color: #fff;
+}
+
+/* The selected-tab pill slides between tabs (framer-motion layoutId). */
+.tabIndicator {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.tab > svg,
+.tab > span:last-child {
+    position: relative;
+    z-index: 1;
+}
+
+.tab:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.tab svg {
+    width: 16px;
+    height: 16px;
+}
+
+
+/* ── Frame ────────────────────────────────────────────────────────────── */
+
+.frameWrap {
+    position: relative;
+    max-width: 1100px;
+    margin: 24px auto 0;
+}
+
+.frame {
+    padding: 6px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 30px 80px -30px rgba(0, 0, 0, 0.8);
+}
+
+.frameInner {
+    overflow: hidden;
+    border-radius: 17px;
+    background: #0b0d12;
+}
+
+.shot {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+    .panel {
+        padding: calc(60px + 56px) 16px 48px;
+        border-radius: 0 0 28px 28px;
+    }
+
+    .tabsScroll {
+        margin-top: 44px;
+    }
+
+}
+
+@media (max-width: 520px) {
+    .copy h1 {
+        font-size: clamp(2rem, 9vw, 2.4rem);
+    }
+
+    .pill {
+        flex: 1 1 100%;
+        justify-content: center;
+    }
+
+    .actions {
+        width: 100%;
+        max-width: 360px;
+    }
+}

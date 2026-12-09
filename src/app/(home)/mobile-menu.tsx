@@ -59,6 +59,9 @@ export function MobileMenu({ githubUrl, earlyAccessUrl }: MobileMenuProps) {
         <a href="#product" onClick={close}>
           Product
         </a>
+        <Link href="/docs" onClick={close}>
+          Docs
+        </Link>
         <Link href="/roadmap" onClick={close}>
           Roadmap
         </Link>
