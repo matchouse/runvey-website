@@ -5,6 +5,7 @@
     --line: rgba(255, 255, 255, 0.24);
     --cta-bg: #fff;
     --cta-fg: #0b0d14;
+    --accent: #69a7ff;
     position: fixed;
     z-index: 50;
     top: 0;
@@ -32,6 +33,7 @@
     --line: rgba(11, 13, 20, 0.12);
     --cta-bg: #0b0d14;
     --cta-fg: #fff;
+    --accent: #2563eb;
     border-bottom-color: rgba(11, 13, 20, 0.08);
     background: rgba(255, 255, 255, 0.9);
 }
@@ -69,6 +71,19 @@
 
 .header .left > a svg path {
     stroke: var(--fg);
+}
+
+/* Hover follows the bar's tone too. The shared Brand hover is theme-based, so
+   in light theme it painted a near-white frame and dark-blue runway on the
+   transparent bar, which sits over the dark hero. The doubled .header
+   outranks that rule (html:not(.dark) .brand:hover .logoFrame). */
+.header.header .left > a:hover svg rect {
+    fill: var(--hover);
+    stroke: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.header.header .left > a:hover svg path:last-child {
+    stroke: var(--accent);
 }
 
 .links {

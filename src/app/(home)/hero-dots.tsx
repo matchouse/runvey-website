@@ -86,10 +86,12 @@ float cloud(vec2 px, float t) {
 float region(vec2 uv) {
   if (u_mirror > 0.5) uv.x = 0.5 + abs(uv.x - 0.5);
   vec2 d = (uv - u_regionCentre) / u_regionSpread;
-  float m = 1.0 - smoothstep(0.05, 1.0, length(d));
+  // A long, eased falloff so the cloud washes out gradually toward the left
+  // and bottom instead of ending at a visible rim.
+  float m = 1.0 - smoothstep(0.0, 1.12, length(d));
   // No right-edge fade (Bloc has one to stop at its page padding): the hero is
   // full-bleed, so the cloud runs to the screen edge.
-  return m * m;
+  return m * m * (3.0 - 2.0 * m);
 }
 
 void main() {
@@ -116,17 +118,27 @@ void main() {
   float aa = 0.6 / pr + 0.35;
   float dotMask = 1.0 - smoothstep(radius - aa, radius + aa, length(g - centreG));
 
-  float dotAlpha = dotMask * clamp(0.22 + a * 0.8, 0.0, 0.82) * step(0.015, a);
+  // Toward the edge the dots both shrink (radius above) and dim over a wide
+  // range, so the pattern dissolves instead of stopping at a threshold.
+  float dotAlpha = dotMask * clamp(0.22 + a * 0.8, 0.0, 0.82) * smoothstep(0.0, 0.4, a);
   // Faint haze under the dots so the cloud reads as one soft shape
   // The haze reuses the dot's cloud value: the cloud changes over ~260px, so
   // within one 4px cell the difference is invisible. Only the cheap region
   // mask is evaluated per pixel, which keeps the haze edge smooth.
-  float haze = region(px / size) * (0.22 + 0.78 * cloudCentre) * 0.22;
+  // It follows the cloud only loosely and fades faster than the dots: at full
+  // cloud contrast its dim edges formed flat blobs with visible rims.
+  float regPx = region(px / size);
+  float haze = regPx * regPx * (0.4 + 0.6 * cloudCentre) * 0.2;
   float alpha = clamp(max(dotAlpha, haze) * u_strength, 0.0, 1.0);
 
   // Colour A blending into colour B across the cloud
   float tone = smoothstep(0.25, 0.85, noise(px / 340.0 + vec2(t * 0.02, 7.0)));
   vec3 colour = mix(u_colorA.rgb, u_colorB.rgb, tone);
+
+  // Half-step noise breaks up 8-bit banding in the near-black falloff, which
+  // otherwise shows as contour lines on the dark panel.
+  float dither = (hash(gl_FragCoord.xy + fract(t) * 17.0) - 0.5) / 255.0;
+  alpha = clamp(alpha + dither * step(0.001, alpha), 0.0, 1.0);
 
   fragColor = vec4(colour * alpha, alpha);
 }
