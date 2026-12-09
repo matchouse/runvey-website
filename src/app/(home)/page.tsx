@@ -294,43 +294,47 @@ export default function HomePage() {
               Connect a repository, choose where it runs, and every push after that becomes a release.
             </Heading>
 
-            <ol className={s.steps}>
-              <li className={s.step}>
-                <span className={s.stepNo}>01</span>
-                <h3>Connect your repository</h3>
-                <p>Point Runvey at the code you already have. Your Git workflow stays the same.</p>
-                <div className={s.snippet} aria-hidden="true">
-                  <GitBranch />
-                  <code>github.com/acme/api</code>
-                  <em>main</em>
-                </div>
-              </li>
-              <li className={s.step}>
-                <span className={s.stepNo}>02</span>
-                <h3>Choose where it runs</h3>
-                <p>Add environment variables and domains, and pick the server or cloud that runs the service.</p>
-                <div className={s.snippet} aria-hidden="true">
-                  <Server />
-                  <code>prod-eu-1</code>
-                  <em>api.acme.dev</em>
-                </div>
-              </li>
-              <li className={s.step}>
-                <span className={s.stepNo}>03</span>
-                <h3>Push to deploy</h3>
-                <p>Runvey builds and releases each push, and shows every step as it happens.</p>
-                <div className={s.snippet} aria-hidden="true">
-                  <span className={s.prompt}>$</span>
-                  <code>git push origin main</code>
-                  <em className={s.live}>live</em>
-                </div>
-              </li>
+            <ol className={s.timeline}>
+              {[
+                {
+                  title: "Connect your repository",
+                  body: "Point Runvey at the code you already have. Your Git workflow stays the same.",
+                  icon: <GitBranch />,
+                  code: "github.com/acme/api",
+                  tag: "main",
+                },
+                {
+                  title: "Choose where it runs",
+                  body: "Add environment variables and domains, and pick the server or cloud that runs the service.",
+                  icon: <Server />,
+                  code: "prod-eu-1",
+                  tag: "api.acme.dev",
+                },
+                {
+                  title: "Push to deploy",
+                  body: "Runvey builds and releases each push, and shows every step as it happens.",
+                  icon: <span className={s.prompt}>$</span>,
+                  code: "git push origin main",
+                  tag: "live",
+                },
+              ].map((step, i) => (
+                <li key={step.title}>
+                  <span className={s.timelineDot}>{i + 1}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
+                  <div className={s.cmd} aria-hidden="true">
+                    {step.icon}
+                    <code>{step.code}</code>
+                    <em data-live={step.tag === "live" || undefined}>{step.tag}</em>
+                  </div>
+                </li>
+              ))}
             </ol>
           </div>
         </section>
 
         {/* ── 03 Security ─────────────────────────────────────────────── */}
-        <section className={s.section} id="security">
+        <section className={`${s.section} ${s.band}`} id="security">
           <div className={`${s.inner} ${s.split}`}>
             <div>
               <Heading
@@ -408,40 +412,45 @@ export default function HomePage() {
 
         {/* ── 04 Open source ──────────────────────────────────────────── */}
         <section className={s.section}>
-          <div className={`${s.inner} ${s.split}`}>
-            <div>
-              <Heading
-                index="04"
-                kicker="Built in the open"
-                title="Infrastructure should"
-                muted="not require blind trust."
-              >
-                Read the code. Run it yourself. Shape what comes next. Runvey is an open platform built with its
-                users, not behind closed doors.
-              </Heading>
+          <div className={s.inner}>
+            <Heading
+              index="04"
+              kicker="Built in the open"
+              title="Infrastructure should"
+              muted="not require blind trust."
+              center
+            >
+              Read the code. Run it yourself. Shape what comes next. Runvey is an open platform built with its users,
+              not behind closed doors.
+            </Heading>
+
+            <dl className={s.facts}>
+              <div>
+                <dt>License</dt>
+                <dd>AGPL-3.0</dd>
+              </div>
+              <div>
+                <dt>Repository</dt>
+                <dd>matchouse/runvey</dd>
+              </div>
+              <div>
+                <dt>Self-hosting</dt>
+                <dd>Free, forever</dd>
+              </div>
+              <div>
+                <dt>Status</dt>
+                <dd>In development</dd>
+              </div>
+            </dl>
+
+            <div className={s.openActions}>
               <a className={`${s.btn} ${s.btnPrimary}`} href={GITHUB_URL} target="_blank" rel="noreferrer">
                 <GitHubIcon /> Explore on GitHub
               </a>
+              <code className={s.clone}>
+                <span>$</span> git clone https://github.com/matchouse/runvey
+              </code>
             </div>
-
-            <a className={s.repo} href={GITHUB_URL} target="_blank" rel="noreferrer">
-              <div className={s.repoHead}>
-                <GitHubIcon />
-                <span>
-                  matchouse / <b>runvey</b>
-                </span>
-                <em>Public</em>
-              </div>
-              <p>The open-source platform for shipping apps from Git.</p>
-              <div className={s.repoMeta}>
-                <span>AGPL-3.0</span>
-                <span>In development</span>
-              </div>
-              <div className={s.repoClone}>
-                <span>$</span>
-                <code>git clone https://github.com/matchouse/runvey</code>
-              </div>
-            </a>
           </div>
         </section>
 
@@ -465,18 +474,20 @@ export default function HomePage() {
 
         {/* ── Final CTA ───────────────────────────────────────────────── */}
         <section className={s.final} id="get-started">
-          <div className={s.finalPanel}>
+          <div className={`${s.inner} ${s.finalInner}`}>
             <h2>
               Ready when <span>your code is.</span>
             </h2>
-            <p>Bring the repository. Keep the infrastructure. Let Runvey handle the path between them.</p>
-            <div className={s.finalActions}>
-              <Link className={`${s.btn} ${s.btnWhite}`} href={EARLY_ACCESS_URL}>
-                Get early access <ArrowRight />
-              </Link>
-              <a className={`${s.btn} ${s.btnGhost}`} href={GITHUB_URL} target="_blank" rel="noreferrer">
-                <GitHubIcon /> Star on GitHub
-              </a>
+            <div>
+              <p>Bring the repository. Keep the infrastructure. Let Runvey handle the path between them.</p>
+              <div className={s.finalActions}>
+                <Link className={`${s.btn} ${s.btnWhite}`} href={EARLY_ACCESS_URL}>
+                  Get early access <ArrowRight />
+                </Link>
+                <a className={`${s.btn} ${s.btnGhost}`} href={GITHUB_URL} target="_blank" rel="noreferrer">
+                  <GitHubIcon /> Star on GitHub
+                </a>
+              </div>
             </div>
           </div>
         </section>

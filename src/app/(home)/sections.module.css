@@ -14,6 +14,8 @@ div.root {
     --ok: #5ee3a1;
     --live: #c9f169;
     --warn: #ffc65c;
+    --band: #101215;
+    --band-node: #0b0c0e;
     --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     background: var(--bg);
     color: var(--fg);
@@ -31,6 +33,8 @@ div.root {
     --ok: #0f9f62;
     --live: #4d7c0f;
     --warn: #b45309;
+    --band: #f1f2f4;
+    --band-node: #ffffff;
 }
 
 .inner {
@@ -38,9 +42,10 @@ div.root {
     margin: 0 auto;
 }
 
+/* Sections are separated by space alone; the tinted security band and the dark
+   final block mark their own edges. */
 .section {
-    padding: 112px 0;
-    border-top: 1px solid var(--line);
+    padding: 104px 0;
     scroll-margin-top: 64px;
 }
 
@@ -82,7 +87,7 @@ div.root {
 }
 
 .heading h2,
-.finalPanel h2 {
+.final h2 {
     margin: 0;
     font-size: clamp(1.75rem, 3vw, 2.4rem);
     font-weight: 500;
@@ -215,7 +220,7 @@ div.root {
 }
 
 .cardText h3,
-.step h3 {
+.timeline h3 {
     margin: 0 0 6px;
     font-size: 1.05rem;
     font-weight: 600;
@@ -223,7 +228,7 @@ div.root {
 }
 
 .cardText p,
-.step p {
+.timeline p {
     margin: 0;
     color: var(--fg-2);
     font-size: 0.9rem;
@@ -390,54 +395,72 @@ div.root {
     text-align: right;
 }
 
-/* ── 02 Steps ─────────────────────────────────────────────────────────── */
+/* ── 02 Timeline ─────────────────────────────────────────────────────── */
+/* Open columns on a shared rail: no card surfaces, so it reads differently
+   from the bento above. */
 
-.steps {
+.timeline {
     display: grid;
     margin: 0;
     padding: 0;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+    gap: 40px;
     list-style: none;
 }
 
-.step {
+.timeline li {
+    position: relative;
     display: flex;
-    padding: 28px;
     flex-direction: column;
-    border-radius: 18px;
-    background: var(--surface);
-    box-shadow: inset 0 0 0 1px var(--line);
 }
 
-.stepNo {
-    margin-bottom: 28px;
-    color: var(--fg-3);
+.timeline li:not(:last-child)::after {
+    position: absolute;
+    top: 16px;
+    right: -28px;
+    left: 48px;
+    height: 1px;
+    background: var(--line-2);
+    content: "";
+}
+
+.timelineDot {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    margin-bottom: 24px;
+    place-items: center;
+    border-radius: 999px;
+    color: var(--fg);
+    background: var(--bg);
+    box-shadow: inset 0 0 0 1px var(--line-2);
     font-family: var(--mono);
-    font-size: 0.75rem;
+    font-size: 0.78rem;
 }
 
-.snippet {
+.timeline li:last-child .timelineDot {
+    color: var(--bg);
+    background: var(--fg);
+    box-shadow: none;
+}
+
+.cmd {
     display: flex;
-    margin-top: 28px;
-    padding: 10px 12px;
+    margin-top: 18px;
     align-items: center;
     gap: 9px;
-    border-radius: 10px;
-    background: var(--bg);
-    box-shadow: inset 0 0 0 1px var(--line);
     font-family: var(--mono);
     font-size: 0.76rem;
 }
 
-.snippet svg {
+.cmd svg {
     width: 14px;
     height: 14px;
     flex: none;
     color: var(--fg-3);
 }
 
-.snippet code {
+.cmd code {
     min-width: 0;
     flex: 1;
     overflow: hidden;
@@ -446,20 +469,25 @@ div.root {
     white-space: nowrap;
 }
 
-.snippet em {
+.cmd em {
     color: var(--fg-3);
     font-style: normal;
+}
+
+.cmd em[data-live] {
+    color: var(--live);
 }
 
 .prompt {
     color: var(--fg-3);
 }
 
-.snippet .live {
-    color: var(--live);
-}
+/* ── 03 Security ──────────────────────────────────────────────────────── */
+/* A full-bleed tinted band; the diagram sits directly on it. */
 
-/* ── 03 Security / 04 Open source ─────────────────────────────────────── */
+.band {
+    background: var(--band);
+}
 
 .split {
     display: grid;
@@ -497,12 +525,8 @@ div.root {
 
 .diagram {
     display: flex;
-    padding: 28px;
     flex-direction: column;
     gap: 14px;
-    border-radius: 18px;
-    background: var(--surface);
-    box-shadow: inset 0 0 0 1px var(--line);
 }
 
 .node {
@@ -511,7 +535,7 @@ div.root {
     align-items: center;
     gap: 12px;
     border-radius: 12px;
-    background: var(--bg);
+    background: var(--band-node);
     box-shadow: inset 0 0 0 1px var(--line-2);
 }
 
@@ -577,13 +601,13 @@ div.root {
 
 .diagramRows {
     display: grid;
-    margin-top: 6px;
-    border-top: 1px solid var(--line);
+    margin-top: 10px;
+    gap: 10px;
 }
 
 .diagramRows div {
     display: flex;
-    padding: 12px 2px 0;
+    padding: 0 2px;
     align-items: center;
     gap: 10px;
     font-size: 0.85rem;
@@ -615,85 +639,61 @@ div.root {
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ok) 40%, transparent);
 }
 
-.repo {
-    display: flex;
-    padding: 24px;
-    flex-direction: column;
-    gap: 14px;
-    border-radius: 18px;
-    color: var(--fg) !important;
-    background: var(--surface);
-    box-shadow: inset 0 0 0 1px var(--line);
-    transition: box-shadow 150ms ease;
+/* ── 04 Open source ───────────────────────────────────────────────────── */
+/* Centered statement with a fact row split by vertical rules instead of a card. */
+
+.facts {
+    display: grid;
+    max-width: 920px;
+    margin: 0 auto;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.repo:hover {
-    box-shadow: inset 0 0 0 1px var(--line-2);
+.facts div {
+    padding: 22px 20px;
+    text-align: center;
 }
 
-.repoHead {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 1rem;
+.facts div + div {
+    border-left: 1px solid var(--line);
 }
 
-.repoHead svg {
-    width: 20px;
-    height: 20px;
-}
-
-.repoHead span {
-    flex: 1;
-    color: var(--fg-2);
-}
-
-.repoHead b {
-    color: var(--fg);
-    font-weight: 600;
-}
-
-.repoHead em {
-    padding: 2px 9px;
-    border-radius: 999px;
-    color: var(--fg-2);
-    box-shadow: inset 0 0 0 1px var(--line-2);
-    font-size: 0.72rem;
-    font-style: normal;
-}
-
-.repo > p {
-    margin: 0;
-    color: var(--fg-2);
-    font-size: 0.9rem;
-}
-
-.repoMeta {
-    display: flex;
-    gap: 18px;
+.facts dt {
+    margin-bottom: 6px;
     color: var(--fg-3);
-    font-size: 0.8rem;
-}
-
-.repoClone {
-    display: flex;
-    padding: 10px 12px;
-    gap: 10px;
-    border-radius: 10px;
-    background: var(--bg);
-    box-shadow: inset 0 0 0 1px var(--line);
     font-family: var(--mono);
-    font-size: 0.76rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
-.repoClone span {
+.facts dd {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 550;
+    letter-spacing: -0.015em;
+}
+
+.openActions {
+    display: flex;
+    margin-top: 36px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px 24px;
+}
+
+.clone {
+    color: var(--fg-2);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.clone span {
+    margin-right: 6px;
     color: var(--fg-3);
-}
-
-.repoClone code {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
 }
 
 /* ── 05 FAQ ───────────────────────────────────────────────────────────── */
@@ -748,45 +748,48 @@ div.root {
 }
 
 /* ── Final CTA ────────────────────────────────────────────────────────── */
+/* Full-bleed dark bookend that mirrors the hero's rounded panel. Stays dark
+   in both themes. */
 
 .final {
-    padding: 0 24px 24px;
-}
-
-.finalPanel {
-    display: flex;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 88px 24px;
-    flex-direction: column;
-    align-items: center;
-    border-radius: 28px;
+    padding: 112px 0;
+    border-radius: 40px 40px 0 0;
     color: #fff;
     background: #0b0c0e;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-    text-align: center;
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.08);
 }
 
-:global(html.dark) .finalPanel {
+:global(html.dark) .final {
     background: #111317;
 }
 
-.finalPanel h2 span {
+.finalInner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: end;
+    gap: 64px;
+}
+
+.final h2 {
+    font-size: clamp(2rem, 4.4vw, 3.4rem);
+}
+
+.final h2 span {
+    display: block;
     color: rgba(255, 255, 255, 0.48);
 }
 
-.finalPanel > p {
-    max-width: 480px;
-    margin: 16px 0 0;
+.finalInner p {
+    max-width: 420px;
+    margin: 0;
     color: rgba(255, 255, 255, 0.68);
     line-height: 1.65;
 }
 
 .finalActions {
     display: flex;
-    margin-top: 32px;
+    margin-top: 28px;
     flex-wrap: wrap;
-    justify-content: center;
     gap: 10px;
 }
 
@@ -897,10 +900,50 @@ div.root {
     }
 
     .bento,
-    .steps,
+    .timeline,
     .split,
-    .faq {
+    .faq,
+    .finalInner {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .timeline {
+        gap: 32px;
+    }
+
+    .timeline li {
+        padding-left: 52px;
+    }
+
+    .timelineDot {
+        position: absolute;
+        top: -4px;
+        left: 0;
+    }
+
+    .timeline li:not(:last-child)::after {
+        top: 36px;
+        right: auto;
+        bottom: -28px;
+        left: 16px;
+        width: 1px;
+        height: auto;
+    }
+
+    .facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .facts div:nth-child(3) {
+        border-left: 0;
+    }
+
+    .facts {
+        row-gap: 8px;
+    }
+
+    .final {
+        padding: 80px 0;
     }
 
     .card,
@@ -909,7 +952,8 @@ div.root {
     }
 
     .split,
-    .faq {
+    .faq,
+    .finalInner {
         gap: 40px;
     }
 
@@ -927,9 +971,7 @@ div.root {
         width: calc(100% - 32px);
     }
 
-    .card,
-    .step,
-    .diagram {
+    .card {
         padding: 22px;
     }
 
@@ -946,12 +988,7 @@ div.root {
     }
 
     .final {
-        padding: 0 12px 12px;
-    }
-
-    .finalPanel {
-        padding: 64px 20px;
-        border-radius: 22px;
+        border-radius: 28px 28px 0 0;
     }
 
     .footerCols {
