@@ -17,7 +17,7 @@ export function MatchouseLogo({ className }: { className?: string }) {
       aria-label="Matchouse"
     >
       <svg width="1.35em" height="1.35em" viewBox="0 0 32 32" aria-hidden="true">
-        <g fill="#4F44E0">
+        <g fill="#2F6BFF">
           <rect x="10.6" y="4.7" width="10.8" height="6.3" rx="2.35" />
           <rect x="21" y="10.6" width="6.3" height="10.8" rx="2.35" />
           <rect x="10.6" y="21" width="10.8" height="6.3" rx="2.35" />

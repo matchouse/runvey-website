@@ -1,0 +1,59 @@
+/* Inner-page title panel. Mirrors hero.module.css: #0b0c0e panel with a
+   40px rounded bottom, white headline with a 48% white second line. */
+
+.hero {
+    padding: calc(64px + 88px) 24px 96px;
+    border-radius: 0 0 40px 40px;
+    color: #fff;
+    background: #0b0c0e;
+    box-shadow: inset 0 -1px rgba(255, 255, 255, 0.08);
+}
+
+.copy {
+    display: flex;
+    max-width: 900px;
+    margin: 0 auto;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.kicker {
+    margin: 0;
+    color: #69a7ff;
+    font-family: var(--font-geistmono), ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.copy h1 {
+    margin: 20px 0 0;
+    color: #fff;
+    font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 1.06;
+    text-wrap: balance;
+}
+
+.copy h1 span {
+    display: block;
+    color: rgba(255, 255, 255, 0.48);
+}
+
+.lede {
+    max-width: 620px;
+    margin: 22px 0 0;
+    color: rgba(255, 255, 255, 0.68);
+    font-size: clamp(1rem, 1.4vw, 1.1rem);
+    line-height: 1.6;
+    text-wrap: pretty;
+}
+
+@media (max-width: 600px) {
+    .hero {
+        padding: calc(60px + 64px) 20px 72px;
+        border-radius: 0 0 28px 28px;
+    }
+}

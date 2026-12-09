@@ -16,7 +16,7 @@ div.root {
     --warn: #ffc65c;
     --band: #101215;
     --band-node: #0b0c0e;
-    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --mono: var(--font-geistmono), ui-monospace, monospace;
     background: var(--bg);
     color: var(--fg);
 }
@@ -56,7 +56,8 @@ div.root {
     margin: 0 0 18px;
     align-items: center;
     gap: 10px;
-    color: var(--fg-2);
+    /* --signal is the site's accent blue (home.module.css), as on the sponsor page */
+    color: var(--signal);
     font-family: var(--mono);
     font-size: 0.72rem;
     letter-spacing: 0.08em;
@@ -66,9 +67,9 @@ div.root {
 .kicker span {
     padding: 2px 6px;
     border-radius: 5px;
-    color: var(--fg);
-    background: var(--surface-2);
-    box-shadow: inset 0 0 0 1px var(--line);
+    color: var(--signal);
+    background: color-mix(in srgb, var(--signal) 10%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--signal) 28%, transparent);
 }
 
 .heading {
@@ -171,29 +172,60 @@ div.root {
     text-transform: uppercase;
 }
 
+/* Auto-scrolling logo loop. The edges fade out so logos slide in and out
+   softly; hovering pauses it, and reduced motion turns it into a still row. */
+.marquee {
+    max-width: 960px;
+    margin: 0 auto;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.marqueeTrack {
+    display: flex;
+    width: max-content;
+    animation: marquee 50s linear infinite;
+}
+
+.marquee:hover .marqueeTrack {
+    animation-play-state: paused;
+}
+
+@keyframes marquee {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
 .stackList {
     display: flex;
     margin: 0;
-    padding: 0;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px 28px;
+    padding: 0 22px;
+    flex: none;
+    gap: 44px;
     list-style: none;
 }
 
 .stackList li {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
     color: var(--fg-2);
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     font-weight: 500;
+    white-space: nowrap;
 }
 
 .stackList svg {
-    width: 17px;
-    height: 17px;
+    width: 19px;
+    height: 19px;
     color: var(--fg-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marqueeTrack {
+        animation: none;
+    }
 }
 
 /* ── 01 Bento ─────────────────────────────────────────────────────────── */

@@ -1,11 +1,20 @@
 "use client";
 
-import { useState, type ComponentType } from "react";
+import { useState } from "react";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, LayoutGrid, Plus, Rocket, SquareActivity, Wrench, type LucideProps } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import {
+  PiPlusCircleFill,
+  PiPulseFill,
+  PiRocketLaunchFill,
+  PiSquaresFourFill,
+  PiWrenchFill,
+} from "react-icons/pi";
+import type { IconType } from "react-icons";
 import { GitHubIcon } from "./brand";
+import { HeroDots } from "./hero-dots";
 import projectsShot from "@/assets/hero/projects.png";
 import overviewShot from "@/assets/hero/overview.png";
 import deploymentsShot from "@/assets/hero/deployments.png";
@@ -16,12 +25,14 @@ import s from "./hero.module.css";
 /* Homepage hero: a plain dark panel with a rounded bottom, a two-tone
    headline, white + outline pills, and tabs that swap screenshots of the real
    Runvey console (runvey/ui, with its sample data) inside a frame.
-   Deliberately static: no entrance animation. */
+   No entrance animation. In the top corner, the flowing halftone dot cloud
+   from Bloc's Help Centre (hero-dots.tsx), in white; the panel keeps its
+   colour. */
 
 type Tab = {
   id: string;
   label: string;
-  icon: ComponentType<LucideProps>;
+  icon: IconType;
   shot: StaticImageData;
   alt: string;
 };
@@ -30,35 +41,35 @@ const TABS: Tab[] = [
   {
     id: "projects",
     label: "Projects",
-    icon: LayoutGrid,
+    icon: PiSquaresFourFill,
     shot: projectsShot,
     alt: "The Runvey projects page: a grid of projects with traffic, services, servers and deploy status",
   },
   {
     id: "overview",
     label: "Overview",
-    icon: SquareActivity,
+    icon: PiPulseFill,
     shot: overviewShot,
     alt: "A Runvey project overview with traffic, servers, backups, recent changes and services",
   },
   {
     id: "deployments",
     label: "Deployments",
-    icon: Rocket,
+    icon: PiRocketLaunchFill,
     shot: deploymentsShot,
     alt: "The Runvey deployments list, where each deploy is a release you can roll back to",
   },
   {
     id: "fixes",
     label: "Fixes",
-    icon: Wrench,
+    icon: PiWrenchFill,
     shot: fixesShot,
     alt: "Runvey's Needs attention list, explaining each problem and offering a fix",
   },
   {
     id: "new",
     label: "New project",
-    icon: Plus,
+    icon: PiPlusCircleFill,
     shot: newShot,
     alt: "Creating a new Runvey project from a Git repository or a database template",
   },
@@ -72,6 +83,7 @@ export function Hero({ githubUrl, earlyAccessUrl }: { githubUrl: string; earlyAc
   return (
     <section className={s.hero} aria-labelledby="hero-title">
       <div className={s.panel}>
+        <HeroDots className={s.shader} still={!!reduced} />
         <div className={s.copy}>
           <div>
             <Link className={s.eyebrow} href="/roadmap">

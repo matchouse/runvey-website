@@ -106,5 +106,5 @@ const sections: LegalSection[] = [
 ];
 
 export default function TermsPage() {
-  return <LegalDocument kind="terms" eyebrow="Legal document" title="Terms of Service" description="The rules for using Runvey’s website, documentation, open-source project, and any related hosted services." sections={sections} />;
+  return <LegalDocument kind="terms" eyebrow="Using Runvey" title="Terms of Service" description="The rules for using Runvey’s website, documentation, open-source project, and any related hosted services." sections={sections} />;
 }

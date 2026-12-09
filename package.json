@@ -10,6 +10,7 @@
     "lint": "oxlint"
   },
   "dependencies": {
+    "@paper-design/shaders-react": "^0.0.84",
     "cn": "^0.2.4",
     "framer-motion": "^13.2.0",
     "fumadocs-core": "16.15.8",

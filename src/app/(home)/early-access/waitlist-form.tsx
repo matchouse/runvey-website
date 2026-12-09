@@ -2,7 +2,8 @@
 
 import { useActionState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, LoaderCircle } from "lucide-react";
+import { ArrowRight, LoaderCircle } from "lucide-react";
+import { PiCheckCircleFill } from "react-icons/pi";
 import { joinWaitlist, type WaitlistState } from "./actions";
 import { MatchousePromo } from "./matchouse-promo";
 import styles from "./waitlist.module.css";
@@ -20,7 +21,7 @@ export function WaitlistForm() {
     return (
       <div className={styles.success} role="status">
         <span className={styles.successIcon}>
-          <Check />
+          <PiCheckCircleFill />
         </span>
         <h2>
           {first ? `You're on the list, ${first}.` : "You're on the list."}

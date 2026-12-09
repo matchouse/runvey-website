@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
 import { pageMetadata, siteDescription, siteUrl } from "@/lib/seo";
 import Link from "next/link";
-import { ArrowRight, Check, GitBranch, KeyRound, Lock, Plus, Server, X } from "lucide-react";
+import { ArrowRight, Plus } from "lucide-react";
+import {
+  PiCheckCircleFill,
+  PiFingerprintFill,
+  PiGitBranchFill,
+  PiHardDrivesFill,
+  PiLockKeyFill,
+  PiXCircleFill,
+} from "react-icons/pi";
 import {
   SiDjango,
   SiDocker,
@@ -13,6 +21,15 @@ import {
   SiPostgresql,
   SiPython,
   SiRedis,
+  SiBun,
+  SiDeno,
+  SiElixir,
+  SiDotnet,
+  SiOpenjdk,
+  SiFastapi,
+  SiSvelte,
+  SiMysql,
+  SiMongodb,
   SiRubyonrails,
   SiRust,
 } from "react-icons/si";
@@ -20,18 +37,15 @@ import home from "./home.module.css";
 import s from "./sections.module.css";
 import { Hero } from "./hero";
 import { SiteHeader } from "./site-header";
-import { Brand, GitHubIcon } from "./brand";
-import { MatchouseLogo } from "./matchouse-logo";
+import { SiteFooter } from "./site-footer";
+import { EARLY_ACCESS_URL, GITHUB_URL } from "./site-links";
+import { GitHubIcon } from "./brand";
 
 export const metadata: Metadata = pageMetadata({
   description:
     "Runvey is the open-source platform for shipping applications on your own infrastructure.",
   path: "/",
 });
-
-const GITHUB_URL = "https://github.com/matchouse/runvey";
-// Runvey is pre-launch: every "get started" style CTA leads to the early access page.
-const EARLY_ACCESS_URL = "/early-access";
 
 const faqs = [
   {
@@ -59,15 +73,24 @@ const faqs = [
 const stack = [
   { icon: SiNodedotjs, name: "Node.js" },
   { icon: SiNextdotjs, name: "Next.js" },
+  { icon: SiBun, name: "Bun" },
+  { icon: SiDeno, name: "Deno" },
   { icon: SiPython, name: "Python" },
   { icon: SiDjango, name: "Django" },
+  { icon: SiFastapi, name: "FastAPI" },
   { icon: SiGo, name: "Go" },
   { icon: SiRust, name: "Rust" },
   { icon: SiRubyonrails, name: "Rails" },
   { icon: SiPhp, name: "PHP" },
   { icon: SiLaravel, name: "Laravel" },
+  { icon: SiOpenjdk, name: "Java" },
+  { icon: SiDotnet, name: ".NET" },
+  { icon: SiElixir, name: "Elixir" },
+  { icon: SiSvelte, name: "Svelte" },
   { icon: SiDocker, name: "Docker" },
   { icon: SiPostgresql, name: "Postgres" },
+  { icon: SiMysql, name: "MySQL" },
+  { icon: SiMongodb, name: "MongoDB" },
   { icon: SiRedis, name: "Redis" },
 ];
 
@@ -81,7 +104,11 @@ const jsonLd = {
       url: siteUrl,
       logo: `${siteUrl}/brand/runvey-icon.png`,
       sameAs: [GITHUB_URL],
-      parentOrganization: { "@type": "Organization", name: "Matchouse", url: "https://matchouse.com" },
+      parentOrganization: {
+        "@type": "Organization",
+        name: "Matchouse",
+        url: "https://matchouse.com",
+      },
     },
     {
       "@type": "WebSite",
@@ -142,7 +169,9 @@ export default function HomePage() {
     <div className={`${home.page} ${s.root}`}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
       />
       <a className={home.skipLink} href="#main-content">
         Skip to content
@@ -157,14 +186,23 @@ export default function HomePage() {
         <section className={s.stack} aria-label="Stacks Runvey is designed for">
           <div className={s.inner}>
             <p className={s.stackLabel}>Designed for anything that builds into a container</p>
-            <ul className={s.stackList}>
-              {stack.map(({ icon: Icon, name }) => (
-                <li key={name}>
-                  <Icon aria-hidden="true" />
-                  {name}
-                </li>
-              ))}
-            </ul>
+            {/* Two identical lists side by side; the track slides left by one
+              list's width, then restarts, so the loop has no visible seam.
+              The copy is hidden from screen readers. */}
+            <div className={s.marquee}>
+              <div className={s.marqueeTrack}>
+                {[0, 1].map((copy) => (
+                  <ul key={copy} className={s.stackList} aria-hidden={copy === 1 || undefined}>
+                    {stack.map(({ icon: Icon, name }) => (
+                      <li key={name}>
+                        <Icon aria-hidden="true" />
+                        {name}
+                      </li>
+                    ))}
+                  </ul>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
@@ -299,14 +337,14 @@ export default function HomePage() {
                 {
                   title: "Connect your repository",
                   body: "Point Runvey at the code you already have. Your Git workflow stays the same.",
-                  icon: <GitBranch />,
+                  icon: <PiGitBranchFill />,
                   code: "github.com/acme/api",
                   tag: "main",
                 },
                 {
                   title: "Choose where it runs",
                   body: "Add environment variables and domains, and pick the server or cloud that runs the service.",
-                  icon: <Server />,
+                  icon: <PiHardDrivesFill />,
                   code: "prod-eu-1",
                   tag: "api.acme.dev",
                 },
@@ -366,7 +404,7 @@ export default function HomePage() {
 
             <div className={s.diagram} aria-hidden="true">
               <div className={s.node}>
-                <Lock />
+                <PiLockKeyFill />
                 <span>
                   <b>Control plane</b>
                   <small>runvey</small>
@@ -377,17 +415,17 @@ export default function HomePage() {
                 <div className={s.wire} data-ok>
                   <span>outbound · wss</span>
                   <i />
-                  <Check />
+                  <PiCheckCircleFill />
                 </div>
                 <div className={s.wire}>
                   <span>inbound · ssh</span>
                   <i />
-                  <X />
+                  <PiXCircleFill />
                 </div>
               </div>
 
               <div className={s.node}>
-                <Server />
+                <PiHardDrivesFill />
                 <span>
                   <b>prod-eu-1</b>
                   <small>runvey-agent · no open ports</small>
@@ -396,12 +434,12 @@ export default function HomePage() {
 
               <div className={s.diagramRows}>
                 <div>
-                  <GitBranch />
+                  <PiGitBranchFill />
                   <span>Git update to an existing service</span>
                   <em data-ok>auto-deploys</em>
                 </div>
                 <div>
-                  <KeyRound />
+                  <PiFingerprintFill />
                   <span>New container on a server</span>
                   <em>needs passkey</em>
                 </div>
@@ -493,46 +531,7 @@ export default function HomePage() {
         </section>
       </main>
 
-      <footer className={s.footer}>
-        <div className={`${s.inner} ${s.footerTop}`}>
-          <div className={s.footerBrand}>
-            <Brand />
-            <p>The open-source path from code to cloud.</p>
-          </div>
-          <nav className={s.footerCols} aria-label="Footer">
-            <div>
-              <strong>Product</strong>
-              <a href="#product">Platform</a>
-              <a href="#workflow">How it works</a>
-              <a href="#security">Security</a>
-              <Link href="/docs">Docs</Link>
-            </div>
-            <div>
-              <strong>Project</strong>
-              <a href={GITHUB_URL} target="_blank" rel="noreferrer">
-                GitHub
-              </a>
-              <Link href="/roadmap">Roadmap</Link>
-              <Link href="/sponsor">Sponsor</Link>
-              <Link href={EARLY_ACCESS_URL}>Early access</Link>
-            </div>
-            <div>
-              <strong>Legal</strong>
-              <Link href="/terms">Terms</Link>
-              <Link href="/privacy">Privacy</Link>
-            </div>
-          </nav>
-        </div>
-        <div className={`${s.inner} ${s.footerBottom}`}>
-          <span>© Runvey · AGPL-3.0</span>
-          <a className={s.footerMaker} href="https://matchouse.com" target="_blank" rel="noreferrer">
-            A project by <MatchouseLogo className={s.matchouseLogo} />
-          </a>
-          <span className={s.footerStatus}>
-            <i /> In development · Early access 2027
-          </span>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

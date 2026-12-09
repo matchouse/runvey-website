@@ -1,30 +1,17 @@
 .main {
     width: min(920px, calc(100% - 48px));
     margin: 0 auto;
-    padding: 72px 0 110px;
-}
-
-.intro h1 {
-    margin: 0 0 26px;
-    font-size: clamp(2.4rem, 4.2vw, 3.4rem);
-    font-weight: 520;
-    letter-spacing: -0.075em;
-    line-height: 0.94;
-}
-
-.intro h1 em {
-    color: #747b76;
-    font-style: normal;
+    padding: 24px 0 112px;
 }
 
 /* Hero flight scene */
 
 .hero {
-    --fh-ink: #f5f7f4;
-    --fh-runway: #1b1e20;
+    --fh-ink: #f2f4f7;
+    --fh-runway: #1a1d22;
     --fh-line: rgba(255, 255, 255, 0.14);
-    --fh-text: #d9ddd9;
-    --fh-faint: #6f7670;
+    --fh-text: #d8dce3;
+    --fh-faint: #717379;
     margin: 64px 0 0;
     color: var(--fh-line);
 }
@@ -53,13 +40,13 @@
 }
 
 .heroCenterline {
-    stroke: rgba(236, 240, 238, 0.4);
+    stroke: rgba(236, 239, 244, 0.4);
     stroke-width: 0.8;
     stroke-dasharray: 5 5;
 }
 
 .heroEdgeLight {
-    fill: #4a504b;
+    fill: #4b505a;
 }
 
 .heroPort[data-status="done"] .heroEdgeLight {
@@ -72,7 +59,7 @@
 
 .heroPeriod {
     fill: var(--fh-faint);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-family: var(--font-geistmono), ui-monospace, monospace;
     font-size: 15px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -102,24 +89,24 @@
 }
 
 .heroGear path {
-    stroke: #8a918b;
+    stroke: #8a909b;
     stroke-width: 1.2;
 }
 
 .heroGear circle {
-    fill: #2a2e2b;
-    stroke: #8a918b;
+    fill: #2a2c32;
+    stroke: #8a909b;
     stroke-width: 0.8;
 }
 
 .heroWindows {
-    stroke: rgba(9, 10, 10, 0.55);
+    stroke: rgba(11, 12, 14, 0.55);
     stroke-width: 1.6;
     stroke-dasharray: 1.4 1.8;
 }
 
 .heroCockpit {
-    fill: #0b0d0c;
+    fill: #0b0c0e;
 }
 
 .heroBeam {
@@ -178,7 +165,7 @@
     height: 64px;
     justify-content: center;
     border-radius: 3px;
-    background: #1b1e20;
+    background: #1a1d22;
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
@@ -186,7 +173,7 @@
 .runway i {
     width: 1px;
     margin: 8px 0;
-    background: repeating-linear-gradient(to bottom, rgba(236, 240, 238, 0.45) 0 3px, transparent 3px 6px);
+    background: repeating-linear-gradient(to bottom, rgba(236, 239, 244, 0.45) 0 3px, transparent 3px 6px);
 }
 
 /* Threshold lights */
@@ -198,7 +185,7 @@
     height: 2px;
     content: "";
     border-radius: 1px;
-    background: #4a504b;
+    background: #4b505a;
 }
 
 .runway::before {
@@ -257,7 +244,7 @@
     left: 50%;
     width: 22px;
     height: 22px;
-    color: #f5f7f4;
+    color: #f2f4f7;
     transform: translate(-50%, -50%);
 }
 
@@ -312,8 +299,8 @@
 }
 
 .status {
-    color: #8e9590;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #8b919c;
+    font-family: var(--font-geistmono), ui-monospace, monospace;
     font-size: 0.63rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -328,7 +315,7 @@
 }
 
 .period {
-    color: #c7ccc8;
+    color: #c5cad3;
     font-size: 0.9rem;
 }
 
@@ -357,7 +344,7 @@
     padding: 0;
     gap: 10px;
     list-style: none;
-    color: #c7ccc8;
+    color: #c5cad3;
     font-size: 0.92rem;
     line-height: 1.5;
 }
@@ -372,7 +359,7 @@
     margin-top: 0.75em;
     flex: none;
     content: "";
-    border-top: 1px solid #4a504b;
+    border-top: 1px solid #4b505a;
 }
 
 .phase[data-status="done"] .body li {
@@ -402,26 +389,26 @@
 .ctaButton {
     flex: none;
     padding: 0 22px;
-    color: #10130f !important;
+    color: #0b0d14 !important;
 }
 
 /* Light theme */
 
 :global(html:not(.dark)) .hero {
     --fh-ink: #ffffff;
-    --fh-runway: #3a3f3c;
-    --fh-line: rgba(20, 28, 22, 0.2);
-    --fh-text: #303832;
-    --fh-faint: #6c756e;
+    --fh-runway: #3a3e46;
+    --fh-line: rgba(11, 13, 20, 0.2);
+    --fh-text: #30343c;
+    --fh-faint: #6b7280;
 }
 
 :global(html:not(.dark)) .heroAircraft {
-    stroke: rgba(17, 20, 17, 0.55);
+    stroke: rgba(15, 17, 21, 0.55);
     stroke-width: 0.7;
 }
 
 :global(html:not(.dark)) .heroShadow {
-    fill: #1e2a22;
+    fill: #23252b;
 }
 
 :global(html:not(.dark)) .heroBeam {
@@ -432,12 +419,8 @@
     fill: #15803d;
 }
 
-:global(html:not(.dark)) .intro h1 em {
-    color: #858e87;
-}
-
 :global(html:not(.dark)) .runway {
-    background: #3a3f3c;
+    background: #3a3e46;
 }
 
 :global(html:not(.dark)) .runway i {
@@ -454,7 +437,7 @@
 }
 
 :global(html:not(.dark)) .parked path {
-    stroke: rgba(17, 20, 17, 0.55);
+    stroke: rgba(15, 17, 21, 0.55);
 }
 
 :global(html:not(.dark)) .phase[data-status="done"] .status {
@@ -466,16 +449,16 @@
 }
 
 :global(html:not(.dark)) .status {
-    color: #6c756e;
+    color: #6b7280;
 }
 
 :global(html:not(.dark)) .period,
 :global(html:not(.dark)) .body ul {
-    color: #303832;
+    color: #30343c;
 }
 
 :global(html:not(.dark)) .body li::before {
-    border-color: #b9c0ba;
+    border-color: #b8bec8;
 }
 
 :global(html:not(.dark)) .ctaButton {

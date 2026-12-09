@@ -1,7 +1,12 @@
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Code2, FileText, LockKeyhole, Mail, ShieldCheck } from 'lucide-react';
+import { Mail, ShieldCheck } from 'lucide-react';
 import styles from './legal.module.css';
-import { ThemeToggle } from './theme-toggle';
+import home from './home.module.css';
+import s from './sections.module.css';
+import { SiteHeader } from './site-header';
+import { SiteFooter } from './site-footer';
+import { PageHero } from './page-hero';
+import { EARLY_ACCESS_URL, GITHUB_URL } from './site-links';
 
 export type LegalSection = {
   id: string;
@@ -39,38 +44,31 @@ export function Note({ children }: { children: React.ReactNode }) {
 }
 
 export function LegalDocument({ kind, title, eyebrow, description, sections, lastUpdated = EFFECTIVE_DATE }: LegalDocumentProps) {
-  const otherHref = kind === 'terms' ? '/privacy' : '/terms';
-  const otherLabel = kind === 'terms' ? 'Privacy Policy' : 'Terms of Service';
+  // Two-tone headline like every other page: "Privacy" / "Policy", "Terms of" / "Service".
+  const words = title.split(' ');
+  const muted = words.pop() ?? '';
 
   return (
-    <div className={styles.page}>
-      <header className={styles.header}>
-        <nav className={styles.nav} aria-label="Legal page navigation">
-          <Link className={styles.brand} href="/" aria-label="Runvey home">
-            <svg viewBox="0 0 44 44" aria-hidden="true">
-              <rect x="1" y="1" width="42" height="42" rx="12" />
-              <path d="M13.25 33.5 18.8 10.5M30.75 33.5 25.2 10.5M22 32.5V11.5" />
-            </svg>
-            <span>Runvey</span>
-          </Link>
-          <div className={styles.navLinks}>
-            <a href={RUNVEY_REPOSITORY} target="_blank" rel="noreferrer"><Code2 /> GitHub</a>
-            <ThemeToggle />
-          </div>
-        </nav>
+    <div className={`${home.page} ${s.root} ${styles.page}`}>
+      <a className={home.skipLink} href="#main-content">
+        Skip to content
+      </a>
+      <SiteHeader githubUrl={GITHUB_URL} earlyAccessUrl={EARLY_ACCESS_URL} />
 
-        <div className={styles.hero}>
-          <Link className={styles.backLink} href="/"><ArrowLeft /> Back to Runvey</Link>
-          <div className={styles.eyebrow}>{kind === 'terms' ? <FileText /> : <LockKeyhole />} {eyebrow}</div>
-          <h1>{title}</h1>
-          <p>{description}</p>
+      <PageHero
+        kicker={`Legal · ${eyebrow}`}
+        title={words.join(' ')}
+        muted={muted}
+        extra={
           <div className={styles.meta}>
             <span><small>Effective date</small>{EFFECTIVE_DATE}</span>
             <span><small>Last updated</small>{lastUpdated}</span>
             <span><small>Sections</small>{sections.length}</span>
           </div>
-        </div>
-      </header>
+        }
+      >
+        {description}
+      </PageHero>
 
       <div className={styles.legalTabs}>
         <div>
@@ -79,7 +77,7 @@ export function LegalDocument({ kind, title, eyebrow, description, sections, las
         </div>
       </div>
 
-      <main className={styles.layout}>
+      <main id="main-content" className={styles.layout}>
         <aside className={styles.sidebar}>
           <p>Contents</p>
           <ol>
@@ -109,10 +107,7 @@ export function LegalDocument({ kind, title, eyebrow, description, sections, las
         </article>
       </main>
 
-      <footer className={styles.footer}>
-        <span>© 2026 Runvey. Open source.</span>
-        <div><Link href={otherHref}>{otherLabel} <ArrowRight /></Link><a href={RUNVEY_REPOSITORY} target="_blank" rel="noreferrer">Source code <ArrowRight /></a></div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

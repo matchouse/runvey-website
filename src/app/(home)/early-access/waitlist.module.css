@@ -1,82 +1,33 @@
-.page {
-    display: flex;
-    min-height: 100svh;
-    flex-direction: column;
-}
-
-.top {
-    display: flex;
-    width: min(1180px, calc(100% - 48px));
-    height: 84px;
-    margin: 0 auto;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.topActions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: #aeb3af;
-}
-
-.back {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.82rem;
-    transition: color 180ms ease;
-}
-
-.back:hover {
-    color: var(--ink);
-}
-
-.back svg {
-    width: 15px;
-}
+/* Early access and sponsor pages: the shared PageHero sits above, then the
+   list on the left and the form (or sponsor options) on the right. */
 
 .main {
     display: grid;
-    width: min(1180px, calc(100% - 48px));
+    width: min(1100px, calc(100% - 48px));
     margin: 0 auto;
-    padding: 72px 0 96px;
-    flex: 1;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
-    align-items: center;
+    padding: 88px 0 112px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+    align-items: start;
     gap: 96px;
 }
 
-.copy h1 {
-    margin: 0 0 26px;
-    font-size: clamp(2.4rem, 4.2vw, 3.4rem);
-    font-weight: 520;
-    letter-spacing: -0.075em;
-    line-height: 0.94;
-}
-
-.copy h1 em {
-    color: #747b76;
-    font-style: normal;
-}
-
-.lede {
-    max-width: 500px;
-    margin: 0;
-    color: var(--muted);
-    font-size: 1.05rem;
-    letter-spacing: -0.015em;
-    line-height: 1.65;
+.listTitle {
+    margin: 0 0 22px;
+    color: var(--signal);
+    font-family: var(--font-geistmono), ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
 .perks {
     display: grid;
-    margin: 40px 0 0;
+    margin: 0;
     padding: 0;
-    gap: 14px;
+    gap: 16px;
     list-style: none;
-    color: #c7ccc8;
-    font-size: 0.92rem;
+    color: var(--ink);
+    font-size: 1rem;
 }
 
 .perks li {
@@ -110,7 +61,7 @@
 }
 
 .field label {
-    color: #c7ccc8;
+    color: #c5cad3;
     font-size: 0.8rem;
     font-weight: 560;
 }
@@ -133,7 +84,7 @@
 }
 
 .field input::placeholder {
-    color: #5e655f;
+    color: #5d6370;
 }
 
 .field input:hover {
@@ -172,8 +123,8 @@
     justify-content: center;
     gap: 9px;
     border: 0;
-    border-radius: 9px;
-    color: #10130f;
+    border-radius: 999px;
+    color: #0b0d14;
     background: var(--ink);
     font: inherit;
     font-size: 0.9rem;
@@ -218,7 +169,7 @@
 
 .fine {
     margin: 0;
-    color: #6f7670;
+    color: #717379;
     font-size: 0.76rem;
     line-height: 1.6;
 }
@@ -242,7 +193,7 @@
     height: 38px;
     place-items: center;
     border-radius: 50%;
-    color: #10130f;
+    color: #0b0d14;
     background: #4ade80;
 }
 
@@ -310,8 +261,8 @@
 }
 
 .promoHead small {
-    color: #8e9590;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #8b919c;
+    font-family: var(--font-geistmono), ui-monospace, monospace;
     font-size: 0.6rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -385,26 +336,17 @@
 
 /* Light theme */
 
-:global(html:not(.dark)) .topActions {
-    color: #58615a;
-}
-
-:global(html:not(.dark)) .copy h1 em {
-    color: #858e87;
-}
-
-:global(html:not(.dark)) .perks,
 :global(html:not(.dark)) .field label {
-    color: #303832;
+    color: #30343c;
 }
 
 :global(html:not(.dark)) .field input {
-    border-color: rgba(18, 28, 20, 0.15);
+    border-color: rgba(11, 13, 20, 0.15);
     background: #ffffff;
 }
 
 :global(html:not(.dark)) .field input:hover {
-    border-color: rgba(18, 28, 20, 0.28);
+    border-color: rgba(11, 13, 20, 0.28);
 }
 
 :global(html:not(.dark)) .field input:focus-visible {
@@ -412,7 +354,7 @@
 }
 
 :global(html:not(.dark)) .field input::placeholder {
-    color: #9aa29c;
+    color: #9aa0aa;
 }
 
 :global(html:not(.dark)) .field input[aria-invalid="true"],
@@ -426,7 +368,7 @@
 }
 
 :global(html:not(.dark)) .fine {
-    color: #6b746d;
+    color: #6f7177;
 }
 
 :global(html:not(.dark)) .promo {
@@ -463,7 +405,7 @@
 
 @media (max-width: 900px) {
     .main {
-        padding: 40px 0 72px;
+        padding: 56px 0 80px;
         grid-template-columns: 1fr;
         align-items: start;
         gap: 48px;
@@ -477,13 +419,8 @@
 }
 
 @media (max-width: 480px) {
-    .top,
     .main {
         width: calc(100% - 32px);
-    }
-
-    .top {
-        height: 68px;
     }
 }
 

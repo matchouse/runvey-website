@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import Link from "next/link";
-import { ArrowLeft, ArrowRight, Mail } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { PiEnvelopeSimpleFill } from "react-icons/pi";
 import home from "../home.module.css";
-import { Brand, GitHubIcon } from "../brand";
-import { ThemeToggle } from "../theme-toggle";
+import s from "../sections.module.css";
+import { GitHubIcon } from "../brand";
+import { SiteHeader } from "../site-header";
+import { SiteFooter } from "../site-footer";
+import { PageHero } from "../page-hero";
+import { EARLY_ACCESS_URL, GITHUB_URL } from "../site-links";
 import base from "../early-access/waitlist.module.css";
 import styles from "./sponsor.module.css";
 
@@ -27,64 +31,56 @@ const funds = [
 
 export default function SponsorPage() {
   return (
-    <div className={`${home.page} ${base.page}`}>
-      <header className={base.top}>
-        <Brand />
-        <div className={base.topActions}>
-          <ThemeToggle />
-          <Link className={base.back} href="/">
-            <ArrowLeft /> Home
-          </Link>
+    <div className={`${home.page} ${s.root}`}>
+      <a className={home.skipLink} href="#main-content">
+        Skip to content
+      </a>
+      <SiteHeader githubUrl={GITHUB_URL} earlyAccessUrl={EARLY_ACCESS_URL} />
+
+      <main id="main-content">
+        <PageHero kicker="Sponsor · Open source · AGPL-3.0" title="Help us build" muted="Runvey in the open.">
+          Runvey is open source and free to self-host, forever. Sponsorship lets us spend our time building it,
+          and keeps it independent.
+        </PageHero>
+
+        <div className={base.main}>
+          <section className={base.copy}>
+            <p className={base.listTitle}>Your support goes to</p>
+            <ul className={base.perks}>
+              {funds.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </section>
+
+          <section className={`${base.formPanel} ${styles.options}`} aria-label="Ways to sponsor">
+            <div className={styles.option}>
+              <small>For individuals</small>
+              <h2>GitHub Sponsors</h2>
+              <p>Monthly or one-time support, billed through your GitHub account.</p>
+              <a
+                className={`${base.submit} ${styles.button}`}
+                href={GITHUB_SPONSORS_URL}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <GitHubIcon /> Sponsor on GitHub <ArrowRight />
+              </a>
+            </div>
+
+            <div className={styles.option}>
+              <small>For companies</small>
+              <h2>Talk to us</h2>
+              <p>Invoiced sponsorship for teams that want to back Runvey. Tell us what you need.</p>
+              <a className={styles.mailLink} href={`mailto:${SPONSOR_EMAIL}`}>
+                <PiEnvelopeSimpleFill /> {SPONSOR_EMAIL}
+              </a>
+            </div>
+          </section>
         </div>
-      </header>
-
-      <main className={base.main}>
-        <section className={base.copy}>
-          <p className={home.kicker}>
-            <span>SPONSOR</span> OPEN SOURCE · AGPL-3.0
-          </p>
-          <h1>
-            Help us build
-            <br />
-            <em>Runvey in the open.</em>
-          </h1>
-          <p className={base.lede}>
-            Runvey is open source and free to self-host, forever. Sponsorship lets us spend our
-            time building it, and keeps it independent.
-          </p>
-          <p className={styles.listTitle}>Your support goes to</p>
-          <ul className={base.perks}>
-            {funds.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </section>
-
-        <section className={`${base.formPanel} ${styles.options}`} aria-label="Ways to sponsor">
-          <div className={styles.option}>
-            <small>For individuals</small>
-            <h2>GitHub Sponsors</h2>
-            <p>Monthly or one-time support, billed through your GitHub account.</p>
-            <a
-              className={`${base.submit} ${styles.button}`}
-              href={GITHUB_SPONSORS_URL}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <GitHubIcon /> Sponsor on GitHub <ArrowRight />
-            </a>
-          </div>
-
-          <div className={styles.option}>
-            <small>For companies</small>
-            <h2>Talk to us</h2>
-            <p>Invoiced sponsorship for teams that want to back Runvey. Tell us what you need.</p>
-            <a className={styles.mailLink} href={`mailto:${SPONSOR_EMAIL}`}>
-              <Mail /> {SPONSOR_EMAIL}
-            </a>
-          </div>
-        </section>
       </main>
+
+      <SiteFooter />
     </div>
   );
 }

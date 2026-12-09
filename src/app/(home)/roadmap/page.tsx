@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import home from "../home.module.css";
-import { Brand } from "../brand";
-import { ThemeToggle } from "../theme-toggle";
+import s from "../sections.module.css";
+import { SiteHeader } from "../site-header";
+import { SiteFooter } from "../site-footer";
+import { PageHero } from "../page-hero";
+import { EARLY_ACCESS_URL, GITHUB_URL } from "../site-links";
 import base from "../early-access/waitlist.module.css";
 import { FlightHero } from "./flight-hero";
 import styles from "./roadmap.module.css";
@@ -101,33 +104,18 @@ function ParkedPlane() {
 
 export default function RoadmapPage() {
   return (
-    <div className={`${home.page} ${base.page}`}>
-      <header className={base.top}>
-        <Brand />
-        <div className={base.topActions}>
-          <ThemeToggle />
-          <Link className={base.back} href="/">
-            <ArrowLeft /> Home
-          </Link>
-        </div>
-      </header>
+    <div className={`${home.page} ${s.root}`}>
+      <a className={home.skipLink} href="#main-content">
+        Skip to content
+      </a>
+      <SiteHeader githubUrl={GITHUB_URL} earlyAccessUrl={EARLY_ACCESS_URL} />
 
-      <main className={styles.main}>
-        <section className={styles.intro}>
-          <p className={home.kicker}>
-            <span>ROADMAP</span> BUILT IN THE OPEN
-          </p>
-          <h1>
-            Where Runvey
-            <br />
-            <em>is headed.</em>
-          </h1>
-          <p className={base.lede}>
-            What we've done, what we're building now, and what comes after.
-            Plans can change as we learn from early access users.
-          </p>
-        </section>
+      <PageHero kicker="Roadmap · Built in the open" title="Where Runvey" muted="is headed.">
+        What we&apos;ve done, what we&apos;re building now, and what comes after. Plans can change as we learn
+        from early access users.
+      </PageHero>
 
+      <main id="main-content" className={styles.main}>
         <FlightHero
           stages={phases.map(({ period, title, status }) => ({
             period,
@@ -174,12 +162,14 @@ export default function RoadmapPage() {
           </p>
           <Link
             className={`${base.submit} ${styles.ctaButton}`}
-            href="/early-access"
+            href={EARLY_ACCESS_URL}
           >
             Get early access <ArrowRight />
           </Link>
         </section>
       </main>
+
+      <SiteFooter />
     </div>
   );
 }

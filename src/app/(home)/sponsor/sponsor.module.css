@@ -1,12 +1,3 @@
-.listTitle {
-    margin: 40px 0 -22px;
-    color: #8e9590;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.63rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-}
-
 .options {
     display: grid;
     gap: 40px;
@@ -25,9 +16,9 @@
 
 .option small {
     color: var(--signal);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.63rem;
-    letter-spacing: 0.12em;
+    font-family: var(--font-geistmono), ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
 }
 
@@ -47,7 +38,7 @@
 
 .button {
     width: 100%;
-    color: #10130f !important;
+    color: #0b0d14 !important;
     padding: 0 18px;
 }
 
@@ -71,10 +62,6 @@
     width: 17px;
     height: 17px;
     color: var(--muted);
-}
-
-:global(html:not(.dark)) .listTitle {
-    color: #6c756e;
 }
 
 :global(html:not(.dark)) .button {

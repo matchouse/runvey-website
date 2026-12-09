@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import home from "../home.module.css";
-import { Brand } from "../brand";
-import { ThemeToggle } from "../theme-toggle";
+import s from "../sections.module.css";
+import { SiteHeader } from "../site-header";
+import { SiteFooter } from "../site-footer";
+import { PageHero } from "../page-hero";
+import { EARLY_ACCESS_URL, GITHUB_URL } from "../site-links";
 import { WaitlistForm } from "./waitlist-form";
 import styles from "./waitlist.module.css";
 
@@ -24,42 +25,35 @@ const perks = [
 
 export default function WaitlistPage() {
   return (
-    <div className={`${home.page} ${styles.page}`}>
-      <header className={styles.top}>
-        <Brand />
-        <div className={styles.topActions}>
-          <ThemeToggle />
-          <Link className={styles.back} href="/">
-            <ArrowLeft /> Home
-          </Link>
+    <div className={`${home.page} ${s.root}`}>
+      <a className={home.skipLink} href="#main-content">
+        Skip to content
+      </a>
+      <SiteHeader githubUrl={GITHUB_URL} earlyAccessUrl={EARLY_ACCESS_URL} />
+
+      <main id="main-content">
+        <PageHero kicker="Early access · Launching early 2027" title="Be first on" muted="the Runvey.">
+          Runvey is still being built. Leave your name and email, and we&apos;ll send you an invite when
+          private early access opens.
+        </PageHero>
+
+        <div className={styles.main}>
+          <section className={styles.copy}>
+            <p className={styles.listTitle}>What you get</p>
+            <ul className={styles.perks}>
+              {perks.map((perk) => (
+                <li key={perk}>{perk}</li>
+              ))}
+            </ul>
+          </section>
+
+          <section className={styles.formPanel} aria-label="Request early access">
+            <WaitlistForm />
+          </section>
         </div>
-      </header>
-
-      <main className={styles.main}>
-        <section className={styles.copy}>
-          <p className={home.kicker}>
-            <span>EARLY ACCESS</span> LAUNCHING EARLY 2027
-          </p>
-          <h1>
-            Be first on
-            <br />
-            <em>the Runvey.</em>
-          </h1>
-          <p className={styles.lede}>
-            Runvey is still being built. Leave your name and email, and we'll send you an invite
-            when private early access opens.
-          </p>
-          <ul className={styles.perks}>
-            {perks.map((perk) => (
-              <li key={perk}>{perk}</li>
-            ))}
-          </ul>
-        </section>
-
-        <section className={styles.formPanel} aria-label="Request early access">
-          <WaitlistForm />
-        </section>
       </main>
+
+      <SiteFooter />
     </div>
   );
 }

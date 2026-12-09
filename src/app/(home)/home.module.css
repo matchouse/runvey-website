@@ -1,8 +1,8 @@
 .page {
-    --canvas: #090a0a;
-    --panel: #111312;
-    --ink: #f5f7f4;
-    --muted: #a1a6a2;
+    --canvas: #0b0c0e;
+    --panel: #111317;
+    --ink: #f2f4f7;
+    --muted: #a7adb8;
     --line: rgba(255, 255, 255, 0.1);
     --signal: #69a7ff;
     min-width: 0;
@@ -48,7 +48,7 @@
     left: 12px;
     padding: 10px 14px;
     border-radius: 7px;
-    color: #0b0d0c !important;
+    color: #0b0c0e !important;
     background: var(--signal);
     font-size: 0.78rem;
     font-weight: 650;
@@ -74,7 +74,7 @@
 }
 
 .logoFrame {
-    fill: #111311;
+    fill: #111317;
     stroke: rgba(255, 255, 255, 0.15);
     transition:
         fill 250ms ease,
@@ -98,7 +98,7 @@
 }
 
 .brand:hover .logoFrame {
-    fill: #151a14;
+    fill: #16191e;
     stroke: rgba(105, 167, 255, 0.5);
 }
 
@@ -152,8 +152,8 @@
     gap: 2px;
     border: 1px solid rgba(255, 255, 255, 0.115);
     border-radius: 15px;
-    color: #d4d7d4;
-    background: rgba(13, 15, 14, 0.98);
+    color: #d4d7dd;
+    background: rgba(13, 14, 17, 0.98);
     box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32);
     font-size: 0.95rem;
 }
@@ -200,24 +200,24 @@
 }
 
 :global(html:not(.dark)) .menuPanel {
-    border-color: rgba(18, 28, 20, 0.13);
-    color: #3c443e;
+    border-color: rgba(11, 13, 20, 0.13);
+    color: #3c4250;
     background: rgba(255, 255, 255, 0.98);
-    box-shadow: 0 16px 36px rgba(30, 42, 33, 0.12);
+    box-shadow: 0 16px 36px rgba(20, 24, 32, 0.12);
 }
 
 :global(html:not(.dark)) .menuPanel > a:hover,
 :global(html:not(.dark)) .menuPanel > a:focus-visible {
-    background: rgba(18, 28, 20, 0.05);
+    background: rgba(11, 13, 20, 0.05);
 }
 
 :global(html:not(.dark)) .menuTheme {
-    border-top-color: rgba(18, 28, 20, 0.09);
+    border-top-color: rgba(11, 13, 20, 0.09);
 }
 
 :global(html:not(.dark)) .menuPanel > a.menuCta {
-    border-color: rgba(18, 28, 20, 0.14);
-    background: #f4f6f5;
+    border-color: rgba(11, 13, 20, 0.14);
+    background: #f4f5f7;
 }
 
 .kicker {
@@ -225,8 +225,8 @@
     margin: 0 0 24px;
     align-items: center;
     gap: 10px;
-    color: #8e9590;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #8b919c;
+    font-family: var(--font-geistmono), ui-monospace, monospace;
     font-size: 0.63rem;
     letter-spacing: 0.12em;
 }
@@ -236,23 +236,23 @@
 }
 
 :global(html:not(.dark)) .page {
-    --canvas: #f8faf9;
+    --canvas: #fafafa;
     --panel: #ffffff;
-    --ink: #111411;
-    --muted: #56605a;
-    --line: rgba(20, 28, 22, 0.115);
+    --ink: #0b0d14;
+    --muted: #4b5263;
+    --line: rgba(11, 13, 20, 0.115);
     --signal: #2563eb;
     color-scheme: light;
 }
 
 :global(html:not(.dark)) .logoFrame {
     fill: #ffffff;
-    stroke: rgba(18, 28, 20, 0.17);
+    stroke: rgba(11, 13, 20, 0.17);
 }
 
 :global(html:not(.dark)) .logoEdge,
 :global(html:not(.dark)) .logoRunway {
-    stroke: #151a16;
+    stroke: #0b0d14;
 }
 
 :global(html:not(.dark)) .brand:hover .logoFrame {
@@ -261,7 +261,7 @@
 }
 
 :global(html:not(.dark)) .kicker {
-    color: #6c756e;
+    color: #6b7280;
 }
 
 @media (max-width: 760px) {
