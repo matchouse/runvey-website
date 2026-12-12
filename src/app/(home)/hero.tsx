@@ -77,8 +77,24 @@ const TABS: Tab[] = [
 
 export function Hero({ githubUrl, earlyAccessUrl }: { githubUrl: string; earlyAccessUrl: string }) {
   const [tab, setTab] = useState(TABS[0].id);
+  // Screenshots that have been mounted (they then stay mounted, so switching
+  // back is instant) and those that have finished loading.
+  const [mounted, setMounted] = useState<Set<string>>(() => new Set([TABS[0].id]));
+  const [loaded, setLoaded] = useState<Set<string>>(() => new Set());
   const reduced = useReducedMotion();
   const current = TABS.find((t) => t.id === tab)!;
+  const isLoading = !loaded.has(tab);
+
+  function select(id: string) {
+    setTab(id);
+    setMounted((m) => (m.has(id) ? m : new Set(m).add(id)));
+  }
+
+  function markLoaded(id: string) {
+    setLoaded((l) => (l.has(id) ? l : new Set(l).add(id)));
+    // Once the first screenshot is in, warm up the rest in the background.
+    if (id === TABS[0].id) setMounted(new Set(TABS.map((t) => t.id)));
+  }
 
   return (
     <section className={s.hero} aria-labelledby="hero-title">
@@ -121,7 +137,7 @@ export function Hero({ githubUrl, earlyAccessUrl }: { githubUrl: string; earlyAc
                     type="button"
                     aria-selected={t.id === tab}
                     aria-controls="hero-panel"
-                    onClick={() => setTab(t.id)}
+                    onClick={() => select(t.id)}
                     className={s.tab}
                   >
                     {t.id === tab && (
@@ -142,15 +158,30 @@ export function Hero({ githubUrl, earlyAccessUrl }: { githubUrl: string; earlyAc
 
         <div className={s.frameWrap}>
           <div className={s.frame} id="hero-panel" role="tabpanel" aria-labelledby={`hero-tab-${current.id}`}>
-            <div className={s.frameInner}>
-              <Image
-                src={current.shot}
-                alt={current.alt}
-                sizes="(max-width: 1148px) 100vw, 1100px"
-                priority={current.id === TABS[0].id}
-                placeholder="blur"
-                className={s.shot}
-              />
+            <div className={s.frameInner} aria-busy={isLoading}>
+              {TABS.filter((t) => mounted.has(t.id)).map((t) => {
+                const active = t.id === tab;
+                return (
+                  <Image
+                    key={t.id}
+                    src={t.shot}
+                    alt={active ? t.alt : ""}
+                    aria-hidden={!active}
+                    sizes="(max-width: 1148px) 100vw, 1100px"
+                    priority={t.id === TABS[0].id}
+                    loading="eager"
+                    placeholder="blur"
+                    onLoad={() => markLoaded(t.id)}
+                    className={`${s.shot} ${active ? s.shotActive : ""}`}
+                  />
+                );
+              })}
+              <div className={`${s.loading} ${isLoading ? s.loadingOn : ""}`} aria-hidden>
+                <span className={s.loadingBadge}>
+                  <span className={s.spinner} />
+                  Loading preview
+                </span>
+              </div>
             </div>
           </div>
         </div>
